@@ -1,6 +1,13 @@
+import tempfile
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+# Variables de src/.env (dirección y puerto del servidor); se cargan antes de iniciar Gradio
+load_dotenv(Path(__file__).resolve().parents[2] / '.env')
+
 import gradio as gr
 from predict import predict
-import tempfile
 
 # Opciones del selector de mes
 MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo"]

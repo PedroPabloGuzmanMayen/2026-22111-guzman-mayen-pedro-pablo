@@ -7,8 +7,10 @@
 > a Lynette García (lgarciap@uvg.edu.gt) y colócalos en esta carpeta con los nombres
 > exactos que se indican abajo.
 
-Todos los notebooks leen y escriben en esta carpeta mediante rutas relativas
-(`../../Datos/...`), así que no hace falta modificar el código.
+Todos los notebooks leen y escriben en esta carpeta por defecto. Si prefieres
+guardar los datos en otro lugar, copia `src/.env.example` como `src/.env` y cambia
+la variable `DATOS_DIR` (ruta relativa a `src/` o absoluta); no hace falta
+modificar el código.
 
 ## Archivos de entrada (originales)
 

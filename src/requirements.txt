@@ -25,5 +25,8 @@ joblib==1.6.0           # carga de modelos en la app
 gradio==6.31.0
 spaces==0.51.3          # solo necesario si se despliega en Hugging Face Spaces
 
+# Configuración
+python-dotenv==1.2.4    # lectura de src/.env (ruta de los datos y servidor de la app)
+
 # Notebooks
 ipykernel==7.3.0

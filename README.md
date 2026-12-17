@@ -61,7 +61,7 @@ La aplicación usa **Random Forest**. Desempeño en el conjunto de prueba (349 e
 │   ├── informe_final.pdf
 │   └── consentimiento_firmado.pdf
 ├── src/
-│   ├── .env.example              # Variables de entorno (opcionales, solo Gradio)
+│   ├── .env.example              # Variables de entorno: ruta de los datos y servidor de la app
 │   ├── requirements.txt          # Dependencias con versiones exactas
 │   ├── Datos/                    # Datos de entrada (NO se incluyen, ver README interno)
 │   └── scripts/
@@ -137,11 +137,22 @@ En Windows, el comando para activar el entorno es `.venv\Scripts\activate`.
 pip install -r requirements.txt
 ```
 
-Opcional, para cambiar el puerto o la dirección de la aplicación:
+### Configuración (`.env`)
+
+Copia el archivo de ejemplo y ajusta los valores si lo necesitas:
 
 ```bash
 cp .env.example .env
 ```
+
+| Variable | Para qué sirve | Valor por defecto |
+|---|---|---|
+| `DATOS_DIR` | Carpeta de donde los notebooks leen los datos originales y donde guardan los archivos que generan. Puede ser relativa a `src/` o absoluta (por ejemplo `/home/usuario/datos_pensamiento`). | `Datos` (`src/Datos`) |
+| `GRADIO_SERVER_NAME` | Dirección en la que escucha la aplicación (`0.0.0.0` para abrirla desde otra computadora de la red) | `127.0.0.1` |
+| `GRADIO_SERVER_PORT` | Puerto de la aplicación | `7860` |
+| `GRADIO_ANALYTICS_ENABLED` | Envío de estadísticas de uso de Gradio | `False` |
+
+Los notebooks y la aplicación leen `src/.env` automáticamente. Si el archivo no existe, se usan los valores por defecto.
 
 ## Uso
 
@@ -220,7 +231,7 @@ Las cuatro columnas de fecha deben existir aunque tengan celdas vacías. Ambos a
 
 ### Notebooks
 
-Con el entorno activado y los datos en `src/Datos/`:
+Con el entorno activado y los datos en `src/Datos/` (o en la carpeta indicada en `DATOS_DIR`):
 
 ```bash
 jupyter notebook scripts/
